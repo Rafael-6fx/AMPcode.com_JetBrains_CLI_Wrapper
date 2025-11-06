@@ -1,0 +1,25 @@
+<idea-plugin>
+    <id>com.sourcegraph.amp.ui.wrapper</id>
+    <name>Amp UI Wrapper</name>
+    <vendor url="https://ampcode.com">Community</vendor>
+
+    <description><![CDATA[
+    Improved UI wrapper for Amp CLI in JetBrains IDEs.
+    
+    Provides a native tool window with proper Shift+Enter support for multi-line input.
+    Works alongside the official Amp plugin - just gives you a better input interface!
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <toolWindow
+            id="Amp"
+            icon="/icons/amp-icon-min-px-hinted.16.svg"
+            anchor="right"
+            secondary="false"
+            factoryClass="com.sourcegraph.amp.AmpToolWindowFactory"/>
+
+        <projectService serviceImplementation="com.sourcegraph.amp.AmpService"/>
+    </extensions>
+</idea-plugin>
